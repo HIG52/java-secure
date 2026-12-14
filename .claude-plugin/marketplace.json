@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "java-secure",
+  "metadata": {
+    "description": "Java 소스 보안약점 점검 플러그인 (행안부 진단가이드 기준)"
+  },
+  "owner": {
+    "name": "HIG52"
+  },
+  "plugins": [
+    {
+      "name": "java-secure",
+      "description": "Java 소스의 SQL 삽입, 경로 조작, 명령어 삽입, XXE, 취약한 암호화 등 32개 규칙 점검",
+      "source": "./",
+      "category": "security"
+    }
+  ]
+}

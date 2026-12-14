@@ -1,0 +1,252 @@
+[
+  {
+    "id": "SQL-STRING-CONCAT",
+    "guide": "SQL 삽입",
+    "glob": "*.java",
+    "file_must_contain": "java\\.sql\\.|JdbcTemplate|EntityManager|createQuery|createNativeQuery|createSQLQuery|org\\.hibernate",
+    "multiline": true,
+    "pattern": "\"[^\"\\n]*(?i:\\bselect\\b|\\binsert\\s+into\\b|\\bupdate\\b|\\bdelete\\s+from\\b|\\bwhere\\b|\\border\\s+by\\b)[^\"\\n]*\"\\s*(?:\\+\\s*[A-Za-z_(]|\\)\\s*\\.append\\s*\\(\\s*[A-Za-z_])",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "SQL-MYBATIS-ANNOTATION",
+    "guide": "SQL 삽입",
+    "glob": "*.java",
+    "pattern": "@(?:Select|Update|Insert|Delete)\\s*\\(.*\\$\\{",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "SQL-MYBATIS-DOLLAR",
+    "guide": "SQL 삽입",
+    "glob": "*.xml",
+    "file_must_contain": "<mapper\\s+namespace",
+    "pattern": "\\$\\{[^}]+\\}",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "SQL-IBATIS-DOLLAR",
+    "guide": "SQL 삽입",
+    "glob": "*.xml",
+    "file_must_contain": "<sqlMap[\\s>]",
+    "pattern": "\\$[A-Za-z_][\\w.]*\\$",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "CODE-SCRIPT-EVAL",
+    "guide": "코드 삽입",
+    "glob": "*.java",
+    "file_must_contain": "javax\\.script|ScriptEngine",
+    "pattern": "\\.eval\\s*\\(",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "PATH-FILE-OPEN",
+    "guide": "경로 조작 및 자원 삽입",
+    "glob": "*.java",
+    "file_must_contain": "getParameter|@RequestParam|@PathVariable|@RequestBody|@ModelAttribute|commandMap|HttpServletRequest",
+    "pattern": "new\\s+(?:File|FileInputStream|FileOutputStream|FileReader|FileWriter|RandomAccessFile)\\s*\\(|\\bPaths\\.get\\s*\\(|\\bPath\\.of\\s*\\(",
+    "guards": ["getCanonicalPath", "getCanonicalFile", "toRealPath", "FilenameUtils.getName"],
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "CMD-EXEC",
+    "guide": "운영체제 명령어 삽입",
+    "glob": "*.java",
+    "file_must_contain": "Runtime|ProcessBuilder|CommandLine",
+    "pattern": "\\.exec\\s*\\(|new\\s+ProcessBuilder\\s*\\(|CommandLine\\.parse\\s*\\(",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "UPLOAD-SAVE",
+    "guide": "위험한 형식 파일 업로드",
+    "glob": "*.java",
+    "file_must_contain": "MultipartFile|MultipartHttpServletRequest|FileItem|getPart\\s*\\(",
+    "pattern": "\\.transferTo\\s*\\(|\\bFiles\\.copy\\s*\\(|\\.write\\s*\\(\\s*new\\s+File\\b",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "REDIRECT-OPEN",
+    "guide": "신뢰되지 않는 URL 주소로 자동접속 연결",
+    "glob": "*.java",
+    "file_must_contain": "getParameter|@RequestParam|@PathVariable|@RequestBody|@ModelAttribute|commandMap|HttpServletRequest",
+    "pattern": "\\.sendRedirect\\s*\\(\\s*[^\")\\s]|\"redirect:\"\\s*\\+",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "XXE-PARSER",
+    "guide": "부적절한 XML 외부개체 참조",
+    "glob": "*.java",
+    "pattern": "\\b(?:DocumentBuilderFactory|SAXParserFactory|XMLInputFactory|TransformerFactory|SchemaFactory)\\.(?:newInstance|newFactory)\\s*\\(|XMLReaderFactory\\.createXMLReader\\s*\\(|new\\s+(?:SAXReader|SAXBuilder)\\s*\\(",
+    "guards": ["disallow-doctype-decl", "external-general-entities", "SUPPORT_DTD", "ACCESS_EXTERNAL_DTD", "IS_SUPPORTING_EXTERNAL_ENTITIES"],
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "XPATH-CONCAT",
+    "guide": "XML 삽입",
+    "glob": "*.java",
+    "file_must_contain": "javax\\.xml\\.xpath",
+    "pattern": "\\.(?:compile|evaluate)\\s*\\(.*\\+",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "LDAP-CONCAT",
+    "guide": "LDAP 삽입",
+    "glob": "*.java",
+    "file_must_contain": "javax\\.naming",
+    "pattern": "\\.search\\s*\\(.*\\+",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "SSRF-URL",
+    "guide": "서버사이드 요청 위조",
+    "glob": "*.java",
+    "file_must_contain": "getParameter|@RequestParam|@PathVariable|@RequestBody|@ModelAttribute|commandMap|HttpServletRequest",
+    "pattern": "new\\s+URL\\s*\\(\\s*[^\")\\s]|\\bURI\\.create\\s*\\(\\s*[^\")\\s]|\\.(?:getForObject|getForEntity|postForObject|postForEntity|exchange)\\s*\\(\\s*[^\")\\s]",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "HEADER-SPLIT",
+    "guide": "HTTP 응답분할",
+    "glob": "*.java",
+    "file_must_contain": "getParameter|@RequestParam|@PathVariable|@RequestBody|@ModelAttribute|commandMap|HttpServletRequest",
+    "pattern": "\\.(?:setHeader|addHeader)\\s*\\(.*(?:,\\s*[A-Za-z_]|\\+)|new\\s+Cookie\\s*\\(.*(?:,\\s*[A-Za-z_]|\\+)",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "FORMAT-STRING",
+    "guide": "포맷 스트링 삽입",
+    "glob": "*.java",
+    "file_must_contain": "getParameter|@RequestParam|@PathVariable|@RequestBody|@ModelAttribute|commandMap|HttpServletRequest",
+    "pattern": "\\.(?:format|printf)\\s*\\(\\s*[a-z_]\\w*\\s*,",
+    "ref": "references/input-validation.md"
+  },
+  {
+    "id": "PERM-WORLD",
+    "guide": "중요한 자원에 대한 잘못된 권한 설정",
+    "glob": "*.java",
+    "pattern": "\\.set(?:Readable|Writable|Executable)\\s*\\(\\s*true\\s*,\\s*false\\s*\\)|PosixFilePermission\\.OTHERS_(?:WRITE|EXECUTE)|\"[r-][w-][x-][r-][w-][x-][r-]w[x-]\"",
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "CRYPTO-WEAK-ALGO",
+    "guide": "취약한 암호화 알고리즘 사용",
+    "glob": "*.java",
+    "pattern": "\\.getInstance\\s*\\(\\s*\"(?i:(?:des|desede|tripledes|rc2|rc4|arcfour|blowfish|md2|md4|md5|sha-?1)(?:/[^\"]*)?|[^\"]*/ecb/[^\"]*)\"|Cipher\\.getInstance\\s*\\(\\s*\"(?i:aes|seed|aria)\"",
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "KEY-SHORT",
+    "guide": "충분하지 않은 키 길이 사용",
+    "glob": "*.java",
+    "file_must_contain": "KeyPairGenerator|KeyGenerator",
+    "pattern": "\\.(?:initialize|init)\\s*\\(\\s*(?:512|768|1024|56|64)\\s*[,)]",
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "HARDCODED-SECRET",
+    "guide": "하드코드된 중요정보",
+    "glob": "*.java",
+    "mask": true,
+    "pattern": "(?i:\\b\\w*(?:password|passwd|pwd|secret|api_?key|private_?key|access_?key|token)\\w*)\\s*=\\s*\"[^\"]+\"|getConnection\\s*\\([^;]*,\\s*\"[^\"]+\"\\s*\\)|new\\s+(?:SecretKeySpec|IvParameterSpec)\\s*\\(\\s*\"",
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "HARDCODED-PROPERTIES",
+    "guide": "하드코드된 중요정보",
+    "glob": "*.properties",
+    "mask": true,
+    "pattern": "^\\s*[\\w.-]*(?i:password|passwd|pwd|secret|api_?key|token)[\\w.-]*\\s*[=:]\\s*(?!ENC\\()(?!\\$\\{)(?!\\\\u)[\\x21-\\x7e]+\\s*$",
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "HARDCODED-XML",
+    "guide": "하드코드된 중요정보",
+    "glob": "*.xml",
+    "mask": true,
+    "pattern": "name\\s*=\\s*\"(?i:password|passwd|pwd)\"\\s+value\\s*=\\s*\"(?!\\$\\{)(?!ENC\\()[^\"]+\"",
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "RANDOM-WEAK",
+    "guide": "적절하지 않은 난수 값 사용",
+    "glob": "*.java",
+    "pattern": "new\\s+(?:java\\.util\\.)?Random\\s*\\(|Math\\.random\\s*\\(",
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "TLS-TRUST-ALL",
+    "guide": "부적절한 인증서 유효성 검증",
+    "glob": "*.java",
+    "pattern": "implements\\s+X509TrustManager|new\\s+X509TrustManager\\s*\\(|NoopHostnameVerifier|ALLOW_ALL_HOSTNAME_VERIFIER|TrustAllStrategy|TrustSelfSignedStrategy|setHostnameVerifier\\s*\\(",
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "COOKIE-PERSIST",
+    "guide": "사용자 하드디스크에 저장되는 쿠키를 통한 정보 노출",
+    "glob": "*.java",
+    "pattern": "\\.setMaxAge\\s*\\(\\s*(?!0\\s*\\)|-1\\s*\\))[^)\\s]",
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "COMMENT-SECRET",
+    "guide": "주석문 안에 포함된 시스템 주요정보",
+    "glob": "*.java",
+    "mask": true,
+    "pattern": "(?://|/\\*|^\\s*\\*).*(?i:password|passwd|pwd|secret|비밀번호|패스워드)\\s*[:=]\\s*\\S",
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "HASH-NO-SALT",
+    "guide": "솔트 없이 일방향 해쉬 함수 사용",
+    "glob": "*.java",
+    "file_must_contain": "(?i)passw|pwd|비밀번호",
+    "pattern": "MessageDigest\\.getInstance\\s*\\(\\s*\"(?i:sha-?(?:224|256|384|512)|sha3-\\d+)\"",
+    "guards": ["salt", "Salt", "SALT"],
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "CSRF-DISABLED",
+    "guide": "크로스사이트 요청 위조",
+    "glob": "*.java",
+    "pattern": "\\.csrf\\s*\\(\\s*\\)\\s*\\.disable\\s*\\(|\\.csrf\\s*\\(\\s*(?:\\w+\\s*->\\s*\\w+\\.disable\\s*\\(|AbstractHttpConfigurer::disable)",
+    "ref": "references/security-features.md"
+  },
+  {
+    "id": "ERR-STACKTRACE",
+    "guide": "오류 메시지 정보노출",
+    "glob": "*.java",
+    "pattern": "\\.printStackTrace\\s*\\(",
+    "ref": "references/errors-code.md"
+  },
+  {
+    "id": "ERR-EMPTY-CATCH",
+    "guide": "오류 상황 대응 부재",
+    "glob": "*.java",
+    "multiline": true,
+    "pattern": "catch\\s*\\([^)]*\\)\\s*\\{\\s*(?://[^\\n]*\\s*|/\\*[\\s\\S]*?\\*/\\s*)*\\}",
+    "ref": "references/errors-code.md"
+  },
+  {
+    "id": "DESER-UNTRUSTED",
+    "guide": "신뢰할 수 없는 데이터의 역직렬화",
+    "glob": "*.java",
+    "pattern": "new\\s+ObjectInputStream\\s*\\(|new\\s+XMLDecoder\\s*\\(|\\.fromXML\\s*\\(|\\.(?:enableDefaultTyping|activateDefaultTyping)\\s*\\(",
+    "guards": ["ObjectInputFilter", "resolveClass", "ValidatingObjectInputStream"],
+    "ref": "references/errors-code.md"
+  },
+  {
+    "id": "DEBUG-CODE",
+    "guide": "제거되지 않고 남은 디버그 코드",
+    "glob": "*.java",
+    "file_must_contain": "@Controller|@RestController|@Service|@Repository|@Component|extends\\s+HttpServlet",
+    "pattern": "System\\.(?:out|err)\\.print|public\\s+static\\s+void\\s+main\\s*\\(",
+    "ref": "references/errors-code.md"
+  },
+  {
+    "id": "DNS-DECISION",
+    "guide": "DNS lookup에 의존한 보안결정",
+    "glob": "*.java",
+    "pattern": "\\.(?:getCanonicalHostName|getHostName|getRemoteHost)\\s*\\(\\s*\\)",
+    "ref": "references/errors-code.md"
+  }
+]

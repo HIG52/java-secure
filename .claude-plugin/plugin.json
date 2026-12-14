@@ -1,0 +1,21 @@
+{
+  "name": "java-secure",
+  "version": "0.1.0",
+  "description": "Java 웹 프로젝트 보안약점 점검(행안부 소프트웨어 보안약점 진단가이드 기준): SQL 삽입, 경로 조작, 명령어 삽입, XXE, SSRF, 취약한 암호화, 하드코드된 비밀번호, 역직렬화 등 32개 규칙. 값의 출처를 추적해 확정·오탐을 가리고, 프로젝트 Java 버전에 맞는 수정안을 낸다.",
+  "author": {
+    "name": "HIG52"
+  },
+  "homepage": "https://github.com/HIG52/java-secure",
+  "repository": "https://github.com/HIG52/java-secure",
+  "license": "MIT",
+  "keywords": [
+    "java",
+    "sast",
+    "secure-coding",
+    "시큐어코딩",
+    "보안약점",
+    "진단가이드",
+    "spring",
+    "egovframe"
+  ]
+}
